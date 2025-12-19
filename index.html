@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja - Nikmati Kehangatan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'coffee-dark': '#3C2A21',
+                        'coffee-medium': '#D5CEA3',
+                        'coffee-light': '#E5E5CB',
+                        'coffee-accent': '#1A120B',
+                    },
+                    fontFamily: {
+                        'serif': ['Lora', 'serif'],
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E5E5CB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3C2A21;
+            border-radius: 4px;
+        }
+        
+        /* Loader/Toast Animation */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-enter {
+            animation: fade-in-up 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans bg-stone-50 text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-coffee-dark/95 backdrop-blur-sm text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-mug-hot text-2xl mr-2 text-coffee-medium"></i>
+                    <span class="font-serif text-2xl font-bold tracking-wider">Kopi Senja</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-coffee-medium transition duration-300">Beranda</a>
+                        <a href="#about" class="hover:text-coffee-medium transition duration-300">Tentang Kami</a>
+                        <a href="#menu" class="hover:text-coffee-medium transition duration-300">Menu</a>
+                        <a href="#contact" class="hover:text-coffee-medium transition duration-300">Kontak</a>
+                    </div>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center gap-4">
+                    <button id="cart-btn" class="relative p-2 hover:text-coffee-medium transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform scale-0 transition-transform duration-200">0</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="p-2 hover:text-coffee-medium">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-coffee-dark border-t border-gray-700" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md hover:bg-gray-700">Beranda</a>
+                <a href="#about" class="block px-3 py-2 rounded-md hover:bg-gray-700">Tentang Kami</a>
+                <a href="#menu" class="block px-3 py-2 rounded-md hover:bg-gray-700">Menu</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md hover:bg-gray-700">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-fixed bg-center bg-cover" 
+        style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="text-center text-white px-4">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 tracking-wide drop-shadow-lg">
+                Rasakan <span class="text-coffee-medium">Senja</span><br>di Setiap Cangkir
+            </h1>
+            <p class="text-lg md:text-xl mb-8 font-light max-w-2xl mx-auto text-gray-200">
+                Biji kopi pilihan nusantara yang diseduh dengan hati, menemani momen santai Anda dari pagi hingga petang.
+            </p>
+            <a href="#menu" class="inline-block bg-coffee-medium text-coffee-accent font-bold py-3 px-8 rounded-full hover:bg-white hover:scale-105 transition duration-300 shadow-lg">
+                Pesan Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl text-coffee-dark font-bold mb-4">Tentang <span class="text-amber-700">Kopi Senja</span></h2>
+                <div class="w-24 h-1 bg-amber-700 mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative group">
+                    <img src="https://images.unsplash.com/photo-1507133750069-b6d3cc3843ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Barista working" class="rounded-lg shadow-xl group-hover:shadow-2xl transition duration-500 w-full object-cover h-96">
+                    <div class="absolute -bottom-6 -right-6 bg-coffee-dark p-6 rounded-lg text-white hidden md:block shadow-lg">
+                        <p class="font-serif text-2xl font-bold">100%</p>
+                        <p class="text-sm">Biji Kopi Lokal</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Cerita Kami</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Kopi Senja lahir dari kecintaan kami terhadap aroma tanah Indonesia. Kami bekerja sama langsung dengan petani lokal di Gayo, Toraja, dan Kintamani untuk memastikan setiap biji kopi yang kami sangrai memiliki kualitas terbaik.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Filosofi kami sederhana: Kopi bukan hanya minuman, tapi teman bercerita. Baik Anda butuh semangat di pagi hari atau ketenangan di sore hari, Kopi Senja selalu ada untuk Anda.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <i class="fas fa-leaf text-2xl text-green-600 mb-2"></i>
+                            <p class="font-bold text-sm">Organik</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <i class="fas fa-fire text-2xl text-red-500 mb-2"></i>
+                            <p class="font-bold text-sm">Fresh Roast</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <i class="fas fa-heart text-2xl text-pink-500 mb-2"></i>
+                            <p class="font-bold text-sm">Halal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl text-coffee-dark font-bold mb-4">Menu Favorit</h2>
+                <p class="text-gray-600">Pilihan terbaik untuk menemani harimu</p>
+            </div>
+
+            <!-- Categories -->
+            <div class="flex justify-center space-x-4 mb-10 overflow-x-auto pb-4">
+                <button class="filter-btn active bg-coffee-dark text-white px-6 py-2 rounded-full transition shadow-md" data-category="all">Semua</button>
+                <button class="filter-btn bg-white text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full transition shadow-sm" data-category="coffee">Kopi</button>
+                <button class="filter-btn bg-white text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full transition shadow-sm" data-category="non-coffee">Non-Kopi</button>
+                <button class="filter-btn bg-white text-gray-600 hover:bg-gray-200 px-6 py-2 rounded-full transition shadow-sm" data-category="beans">Biji Kopi</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <section id="contact" class="bg-coffee-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-mug-hot text-3xl mr-3 text-coffee-medium"></i>
+                        <h3 class="font-serif text-2xl font-bold">Kopi Senja</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Menghadirkan cita rasa kopi terbaik nusantara langsung ke cangkir Anda. Seduh, nikmati, dan rasakan hangatnya.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-coffee-medium hover:text-coffee-dark transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-coffee-medium hover:text-coffee-dark transition"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-coffee-medium hover:text-coffee-dark transition"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6 border-b border-gray-600 pb-2 inline-block">Lokasi & Jam</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-coffee-medium"></i> Jl. Senja Utama No. 88, Jakarta Selatan</li>
+                        <li class="flex items-start"><i class="fas fa-phone mt-1 mr-3 text-coffee-medium"></i> +62 812-3456-7890</li>
+                        <li class="flex items-start"><i class="fas fa-clock mt-1 mr-3 text-coffee-medium"></i> Senin - Minggu: 08.00 - 22.00</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 border-b border-gray-600 pb-2 inline-block">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Dapatkan promo menarik setiap minggunya.</p>
+                    <form onsubmit="event.preventDefault();" class="flex flex-col gap-2">
+                        <input type="email" placeholder="Email Anda" class="px-4 py-2 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-coffee-medium">
+                        <button class="bg-coffee-medium text-coffee-dark font-bold py-2 rounded hover:bg-white transition">Langganan</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Kopi Senja. All Rights Reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black bg-opacity-50 transition-opacity" onclick="toggleCart()"></div>
+        
+        <!-- Cart Panel -->
+        <div class="absolute right-0 top-0 h-full w-full md:w-[450px] bg-white shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <!-- Header -->
+            <div class="p-5 bg-coffee-dark text-white flex justify-between items-center">
+                <h3 class="font-serif text-xl font-bold"><i class="fas fa-shopping-bag mr-2"></i> Keranjang Belanja</h3>
+                <button onclick="toggleCart()" class="text-gray-300 hover:text-white focus:outline-none">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Area -->
+            <div class="flex-1 overflow-y-auto p-5" id="cart-items-container">
+                <!-- Cart items injected here or Empty State -->
+                <div class="flex flex-col items-center justify-center h-full text-gray-400">
+                    <i class="fas fa-coffee text-5xl mb-3 opacity-20"></i>
+                    <p>Keranjang kamu masih kosong.</p>
+                    <button onclick="toggleCart()" class="mt-4 text-coffee-dark hover:underline">Belanja Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Footer / Checkout -->
+            <div class="p-5 border-t border-gray-200 bg-stone-50">
+                <div class="flex justify-between items-center mb-4 text-lg font-bold text-gray-800">
+                    <span>Total:</span>
+                    <span id="cart-total">Rp 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2 shadow-md">
+                    <i class="fab fa-whatsapp text-xl"></i> Pesan via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2"></div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Data Produk
+        const products = [
+            {
+                id: 1,
+                name: 'Kopi Senja Signature',
+                description: 'Kopi susu gula aren khas kami dengan sentuhan kayu manis.',
+                price: 25000,
+                category: 'coffee',
+                image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 2,
+                name: 'Americano Klasik',
+                description: 'Espresso murni dengan air panas, kuat dan berkarakter.',
+                price: 18000,
+                category: 'coffee',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 3,
+                name: 'Caramel Macchiato',
+                description: 'Perpaduan espresso, susu vanilla, dan saus karamel.',
+                price: 28000,
+                category: 'coffee',
+                image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 4,
+                name: 'Matcha Latte',
+                description: 'Teh hijau Jepang premium dengan susu creamy.',
+                price: 26000,
+                category: 'non-coffee',
+                image: 'https://images.unsplash.com/photo-1515825838458-f2a94b20105a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 5,
+                name: 'Cokelat Senja',
+                description: 'Cokelat hitam pekat dengan sedikit rasa hazelnut.',
+                price: 24000,
+                category: 'non-coffee',
+                image: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 6,
+                name: 'Biji Kopi Gayo (250g)',
+                description: 'Arabica Aceh Gayo, notes: fruity, spicy, low acidity.',
+                price: 85000,
+                category: 'beans',
+                image: 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+            }
+        ];
+
+        // State Keranjang
+        let cart = [];
+
+        // Helper: Format Rupiah
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        // Render Produk
+        const productGrid = document.getElementById('product-grid');
+        
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300 transform hover:-translate-y-1';
+                card.innerHTML = `
+                    <div class="h-48 overflow-hidden relative group">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-0 transition"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-gray-800">${product.name}</h3>
+                            <span class="text-amber-700 font-bold text-sm bg-amber-100 px-2 py-1 rounded">${formatRupiah(product.price)}</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 h-10 line-clamp-2">${product.description}</p>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-coffee-dark text-white py-2 rounded-lg hover:bg-amber-700 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> Tambah
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active style
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-coffee-dark', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-coffee-dark', 'text-white');
+                
+                // Render products
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`"${product.name}" ditambahkan ke keranjang`);
+            animateCartIcon();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartTotalElement = document.getElementById('cart-total');
+            
+            // Update Badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (totalItems > 0) {
+                cartCount.classList.remove('scale-0');
+            } else {
+                cartCount.classList.add('scale-0');
+            }
+
+            // Render Items
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full text-gray-400">
+                        <i class="fas fa-coffee text-5xl mb-3 opacity-20"></i>
+                        <p>Keranjang kamu masih kosong.</p>
+                        <button onclick="toggleCart()" class="mt-4 text-coffee-dark hover:underline">Belanja Sekarang</button>
+                    </div>
+                `;
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex gap-4 mb-4 border-b border-gray-100 pb-4 animate-[fadeIn_0.3s_ease-out]';
+                    itemEl.innerHTML = `
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-md" alt="${item.name}">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-800 line-clamp-1">${item.name}</h4>
+                                <p class="text-amber-700 text-sm font-semibold">${formatRupiah(item.price)}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center border border-gray-300 rounded">
+                                    <button onclick="updateQuantity(${item.id}, -1)" class="px-2 py-1 text-gray-600 hover:bg-gray-100">-</button>
+                                    <span class="px-2 text-sm font-bold">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, 1)" class="px-2 py-1 text-gray-600 hover:bg-gray-100">+</button>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+            }
+
+            cartTotalElement.textContent = formatRupiah(total);
+        }
+
+        // Toggle Cart Modal
+        const cartModal = document.getElementById('cart-modal');
+        const cartPanel = document.getElementById('cart-panel');
+        const cartBtn = document.getElementById('cart-btn');
+
+        function toggleCart() {
+            const isHidden = cartModal.classList.contains('hidden');
+            if (isHidden) {
+                cartModal.classList.remove('hidden');
+                // Small delay to allow display:block to apply before transform
+                setTimeout(() => {
+                    cartPanel.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                cartPanel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    cartModal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        cartBtn.addEventListener('click', toggleCart);
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // WhatsApp Checkout
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Keranjang kosong, pilih kopi dulu ya!', true);
+                return;
+            }
+
+            const phoneNumber = "6281234567890"; // Ganti dengan nomor asli
+            let message = "Halo Kopi Senja, saya ingin memesan:\n\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `${index + 1}. ${item.name} (${item.quantity}x) - ${formatRupiah(itemTotal)}\n`;
+            });
+
+            message += `\nTotal: *${formatRupiah(total)}*`;
+            message += `\n\nMohon info pembayaran ya. Terima kasih!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Toast Notification System
+        function showToast(message, isError = false) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `toast-enter flex items-center gap-3 px-4 py-3 rounded shadow-lg text-white transform transition-all duration-300 ${isError ? 'bg-red-500' : 'bg-green-600'}`;
+            toast.innerHTML = `
+                <i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                <span class="font-medium text-sm">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function animateCartIcon() {
+            const icon = document.querySelector('#cart-btn i');
+            icon.classList.add('scale-125', 'text-amber-500');
+            setTimeout(() => {
+                icon.classList.remove('scale-125', 'text-amber-500');
+            }, 200);
+        }
+
+        // Initialize
+        renderProducts();
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-coffee-dark', 'shadow-lg');
+                nav.classList.remove('bg-coffee-dark/95', 'backdrop-blur-sm');
+            } else {
+                nav.classList.remove('bg-coffee-dark', 'shadow-lg');
+                nav.classList.add('bg-coffee-dark/95', 'backdrop-blur-sm');
+            }
+        });
+    </script>
+</body>
+</html>
